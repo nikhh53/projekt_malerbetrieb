@@ -61,7 +61,7 @@
     addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
       br.style.opacity = 1;
-      br.style.transform = 'translate(' + (e.clientX - 13) + 'px,' + (e.clientY - 49) + 'px) rotate(' + (down ? 16 : 24) + 'deg)';
+      br.style.transform = 'translate(' + (e.clientX - 13) + 'px,' + (e.clientY - 49) + 'px) rotate(' + (down ? 128 : 135) + 'deg)';
     }, { passive: true });
     document.addEventListener('mouseleave', function () { br.style.opacity = 0; });
     addEventListener('pointerdown', function () { down = true; }); addEventListener('pointerup', function () { down = false; });
