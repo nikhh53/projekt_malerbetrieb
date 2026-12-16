@@ -24,6 +24,9 @@
     b.addEventListener('click', function () { setColor(b.dataset.color, b.dataset.name); var t = $('#fantext'); if (t && b.dataset.text) t.textContent = b.dataset.text; });
   });
 
+  /* Buttons bekommen eine Farbrolle */
+  $$('.btn').forEach(function (b) { b.insertAdjacentHTML('beforeend', '<i class="roll" aria-hidden="true"></i>'); });
+
   /* Menü am Handy */
   var mb = $('.menu'), nv = $('header nav');
   if (mb) mb.addEventListener('click', function () { var o = nv.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });

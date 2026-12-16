@@ -34,9 +34,14 @@ nav a{isolation:isolate}
 @media (max-width:820px){nav{display:none;position:absolute;left:0;right:0;top:76px;background:var(--paper);padding:10px 24px 24px;box-shadow:0 20px 40px #0002;flex-direction:column}nav.open{display:flex}nav a{margin:0;padding:14px 0;font-size:15px}.menu{display:block;background:none;border:0;font:700 13px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:12px}}
 /* Buttons: werden angemalt */
 .btn{display:inline-block;background:var(--ink);color:var(--paper);font:700 15px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;padding:19px 30px;border:0;text-decoration:none;position:relative;isolation:isolate;border-radius:4px;transition:color .3s .15s}
-.btn:before{content:"";position:absolute;inset:-3px -8px;background:var(--paint);z-index:-1;-webkit-mask:var(--mask) 100% 0/300% 100% no-repeat;mask:var(--mask) 100% 0/300% 100% no-repeat;transition:-webkit-mask-position .65s var(--ease),mask-position .65s var(--ease),background .5s}
+.btn:before{content:"";position:absolute;inset:0;background:var(--paint);z-index:-1;border-radius:4px;clip-path:inset(0 100% 0 0);transition:clip-path .65s cubic-bezier(.45,0,.25,1),background .5s}
 .btn:hover,.btn:focus-visible{color:var(--on)}
-.btn:hover:before,.btn:focus-visible:before{-webkit-mask-position:0 0;mask-position:0 0}
+.btn:hover:before,.btn:focus-visible:before{clip-path:inset(0 0 0 0)}
+.roll{position:absolute;top:-13px;bottom:-13px;left:0;width:26px;margin-left:-13px;opacity:0;pointer-events:none;z-index:2}
+.roll:before{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(90deg,#0000003d,#ffffff55 30%,#0000 58%,#0000003d),var(--paint);box-shadow:0 7px 14px #0005;border:2px solid #0000002e}
+.roll:after{content:"";position:absolute;left:50%;margin-left:-3px;top:-30px;width:6px;height:22px;background:#8a8f96;border-radius:3px;box-shadow:0 -15px 0 2px #7a4a22}
+.btn:hover .roll,.btn:focus-visible .roll{animation:rollx .65s cubic-bezier(.45,0,.25,1) forwards}
+@keyframes rollx{0%{left:0;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .btn.ghost:hover{color:var(--on)}
 .dark .btn.ghost,.paint .btn.ghost{color:var(--paper);box-shadow:inset 0 0 0 2px #efe9dc88}
@@ -163,3 +168,4 @@ footer .mega{font:900 clamp(60px,15.5vw,250px)/.78 "Inter Display",Impact,sans-s
 .dark :focus-visible,.paint :focus-visible{outline-color:var(--paper)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}#brush,#drops{display:none}.drip path{transform:none}.mk:before{-webkit-mask-position:0 0;mask-position:0 0}}
 .drip.p2{color:var(--paper2)}
+@media (prefers-reduced-motion:reduce){.roll{display:none}.btn:before{clip-path:inset(0 100% 0 0)}.btn:hover:before{clip-path:inset(0)}}
