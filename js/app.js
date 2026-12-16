@@ -152,6 +152,70 @@
     ['input', 'change'].forEach(function (n) { $('#calc').addEventListener(n, calc); }); calc();
   }
 
+
+  /* Hintergrund: gut gezeichnete Farbspritzer, die beim Scrollen aufklatschen */
+  function rng(seed) { var x = seed % 2147483647; if (x <= 0) x += 2147483646; return function () { x = x * 16807 % 2147483647; return (x - 1) / 2147483646; }; }
+  function splatSvg(seed) {
+    var r = rng(seed), P = Math.PI * 2, n = 15, pts = [], i;
+    for (i = 0; i < n; i++) { var a = i / n * P, rad = 40 + r() * 14 + (i % 3 === 0 ? 7 : 0); pts.push([Math.cos(a) * rad, Math.sin(a) * rad]); }
+    function blob(sc, ox, oy) {
+      var p = pts.map(function (q) { return [q[0] * sc + ox, q[1] * sc + oy]; }), dd = 'M' + ((p[0][0] + p[n - 1][0]) / 2).toFixed(1) + ' ' + ((p[0][1] + p[n - 1][1]) / 2).toFixed(1);
+      for (var k = 0; k < n; k++) { var q = p[k], nx = p[(k + 1) % n]; dd += 'Q' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' ' + ((q[0] + nx[0]) / 2).toFixed(1) + ' ' + ((q[1] + nx[1]) / 2).toFixed(1); }
+      return dd + 'Z';
+    }
+    var spikes = '', drops = '', m = 10 + Math.floor(r() * 4), j2;
+    for (j2 = 0; j2 < m; j2++) {
+      var ang = j2 / m * P + r() * .35, ca = Math.cos(ang), sa = Math.sin(ang), len = 62 + r() * 38, w = 3 + r() * 5, b0 = 36;
+      spikes += 'M' + (ca * b0 - sa * w).toFixed(1) + ' ' + (sa * b0 + ca * w).toFixed(1) + 'Q' + (ca * (b0 + len * .6) + sa * w * .3).toFixed(1) + ' ' + (sa * (b0 + len * .6) - ca * w * .3).toFixed(1) + ' ' + (ca * (b0 + len)).toFixed(1) + ' ' + (sa * (b0 + len)).toFixed(1) +
+        'Q' + (ca * (b0 + len * .6) - sa * w * .3).toFixed(1) + ' ' + (sa * (b0 + len * .6) + ca * w * .3).toFixed(1) + ' ' + (ca * b0 + sa * w).toFixed(1) + ' ' + (sa * b0 - ca * w).toFixed(1) + 'Z';
+      if (r() > .25) { var dist = b0 + len + 8 + r() * 26, rr = 2 + r() * 5.5; drops += '<circle cx="' + (ca * dist).toFixed(1) + '" cy="' + (sa * dist).toFixed(1) + '" r="' + rr.toFixed(1) + '"/>'; if (r() > .6) drops += '<circle cx="' + (ca * (dist + 16 + r() * 14)).toFixed(1) + '" cy="' + (sa * (dist + 16 + r() * 14)).toFixed(1) + '" r="' + (1.2 + r() * 2.2).toFixed(1) + '"/>'; }
+    }
+    var dr = '', dn = 2 + Math.floor(r() * 2), k2;
+    for (k2 = 0; k2 < dn; k2++) {
+      var x = -22 + k2 * 24 + r() * 12, hw = 3 + r() * 3.5, L = 34 + r() * 70, y0 = 30;
+      dr += '<path class="dr" d="M' + (x - hw) + ' ' + y0 + 'H' + (x + hw) + 'V' + (y0 + L) + 'A' + hw + ' ' + hw + ' 0 0 1 ' + (x - hw) + ' ' + (y0 + L) + 'Z"/>';
+    }
+    return '<svg viewBox="-110 -110 220 250" aria-hidden="true"><g fill="currentColor">' + dr +
+      '<path class="fx s1" d="' + blob(1, 0, 0) + '"/><path class="fx s2" d="' + spikes + '"/><g class="fx s3">' + drops + '</g></g>' +
+      '<path class="fx s3" fill="#fff" fill-opacity=".16" d="' + blob(.5, -9, -10) + '"/></svg>';
+  }
+  var fxBox = document.createElement('div'); fxBox.className = 'bgfx'; fxBox.setAttribute('aria-hidden', 'true'); document.body.insertBefore(fxBox, document.body.firstChild);
+  var splats = [], sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); sio.unobserve(e.target); } }); }, { threshold: .25 });
+  function buildSplats() {
+    fxBox.innerHTML = ''; splats = [];
+    var seed = 11, side = 0;
+    $$('main > section').forEach(function (sec) {
+      if (sec.classList.contains('dark') || sec.classList.contains('paint') || sec.classList.contains('wallpaint')) return;
+      var rc = sec.getBoundingClientRect(), top = rc.top + scrollY, hgt = rc.height, cnt = hgt > 900 ? 2 : 1;
+      for (var k = 0; k < cnt; k++) {
+        var size = Math.max(190, Math.min(430, innerWidth * (innerWidth < 700 ? .5 : .27))), el = document.createElement('div');
+        el.className = 'bs'; el.innerHTML = splatSvg(seed += 7);
+        var y = top + hgt * (cnt === 1 ? .12 : .08 + k * .5) + (seed % 40);
+        el.style.cssText = 'width:' + size + 'px;top:' + y + 'px;' + (side++ % 2 ? 'right:' + (-size * .42) + 'px' : 'left:' + (-size * .42) + 'px');
+        fxBox.appendChild(el); sio.observe(el); splats.push({ el: el, y: y, h: size * 1.1 });
+      }
+    });
+    place();
+  }
+  var ticking = false;
+  function place() {
+    ticking = false;
+    var mid = scrollY + innerHeight / 2;
+    splats.forEach(function (s) { s.el.style.transform = 'translate3d(0,' + ((mid - (s.y + s.h / 2)) * -.07).toFixed(1) + 'px,0)'; });
+    wallUpdate();
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(place); } }, { passive: true });
+  /* Wand wird beim Scrollen Bahn für Bahn angemalt */
+  var wp = $('.wallpaint'), bands = wp ? $$('.pwall i', wp) : [];
+  function wallUpdate() {
+    if (!wp) return;
+    var rc = wp.getBoundingClientRect(), vh = innerHeight, t = Math.max(0, Math.min(1, (vh * .92 - rc.top) / (vh * .92 - (vh / 2 - rc.height / 2))));
+    bands.forEach(function (b, i) { var bt = Math.max(0, Math.min(1, t * 1.7 - i * .12)), e = 1 - Math.pow(1 - bt, 3), pos = (100 - e * 100) + '% 0'; b.style.webkitMaskPosition = pos; b.style.maskPosition = pos; });
+    wp.classList.toggle('done', t > .72);
+  }
+  buildSplats(); var bt2; addEventListener('resize', function () { clearTimeout(bt2); bt2 = setTimeout(buildSplats, 300); });
+  addEventListener('load', buildSplats);
+
   /* Kontaktformular: keine Übertragung, nur Bestätigung (Testprojekt) */
   var f = $('#form');
   if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var o = $('#ok'); o.textContent = 'Danke, ' + ($('#name').value || 'wir') + '. Dies ist ein Testprojekt: Es wurde nichts gesendet, aber so würde sich der Betrieb melden.'; o.classList.add('show'); f.reset(); });

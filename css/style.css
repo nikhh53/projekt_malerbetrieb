@@ -71,7 +71,7 @@ nav a{isolation:isolate}
 section{padding:clamp(80px,11vw,160px) 0;position:relative}
 .dark{background:var(--dark);color:var(--paper)}
 .paint{background:var(--paint);color:var(--on);transition:background .5s,color .5s}
-.paper2{background:var(--paper2)}
+.paper2{background:#e4dccb99}
 .drip{position:absolute;left:0;right:0;bottom:-78px;height:80px;color:var(--dark);z-index:5;pointer-events:none}
 .paint .drip{color:var(--paint);transition:color .5s}
 .drip svg{width:100%;height:100%;display:block}
@@ -179,3 +179,33 @@ footer .mega{font:900 clamp(60px,15.5vw,250px)/.78 "Inter Display",Impact,sans-s
 .hero2 .lead{max-width:23em}
 .hero2 .fan2{margin-left:2vw}
 .flab .mono{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6a6358}
+
+/* Hintergrund: Farbspritzer */
+body{position:relative}
+main,footer{position:relative;z-index:1}
+.bgfx{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;pointer-events:none;z-index:0}
+.bs{position:absolute;color:var(--paint);transition:color .5s;will-change:transform}
+.bs svg{display:block;width:100%;height:auto;overflow:visible}
+.bs .fx,.bs .dr{transform-box:fill-box}
+.bs .fx{transform:scale(0);transform-origin:center}
+.bs .dr{transform:scaleY(0);transform-origin:50% 0}
+.bs.in .fx{animation:splash .75s cubic-bezier(.2,1.5,.4,1) forwards}
+.bs.in .fx.s2{animation-delay:.08s}.bs.in .fx.s3{animation-delay:.16s}
+.bs.in .dr{animation:drip 1.9s cubic-bezier(.4,0,.6,1) .45s forwards}
+@keyframes splash{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes drip{to{transform:scaleY(1)}}
+@media (max-width:700px){.bs{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.bs .fx,.bs .dr{transform:none!important;animation:none!important}}
+/* Schluss: Wand wird beim Scrollen angemalt */
+.wallpaint{position:relative;overflow:hidden;background:#e0d7c5 radial-gradient(#00000012 1px,transparent 1.4px) 0 0/5px 5px;padding:clamp(120px,16vw,230px) 0;transition:color .4s}
+.pwall{position:absolute;inset:0;display:flex;flex-direction:column;z-index:0}
+.pwall i{flex:1;margin-top:-1px;background:var(--paint);-webkit-mask:var(--mask) 100% 0/300% 100% no-repeat;mask:var(--mask) 100% 0/300% 100% no-repeat;transition:background .5s}
+.wallpaint .wrap{position:relative;z-index:1}
+.wallpaint.done{color:var(--on)}
+.wallpaint.done h2 em{color:inherit}
+.wallpaint.done .lead{color:inherit;opacity:.85}
+.wallpaint .btn:before{background:#fff}
+.wallpaint .btn:hover,.wallpaint .btn:focus-visible{color:#1b1713}
+.wallpaint.done .btn{background:#1b1713;color:#fff}
+.wallpaint.done .btn:hover{color:#1b1713}
+@media (prefers-reduced-motion:reduce){.pwall i{-webkit-mask-position:0 0;mask-position:0 0}.wallpaint{color:var(--on)}}
