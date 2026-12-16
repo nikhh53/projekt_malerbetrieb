@@ -216,6 +216,43 @@
   buildSplats(); var bt2; addEventListener('resize', function () { clearTimeout(bt2); bt2 = setTimeout(buildSplats, 300); });
   addEventListener('load', buildSplats);
 
+
+  /* Akzentfarbe als dauerhafter Hintergrund, Zollstock links, Farbroller rechts */
+  document.body.insertAdjacentHTML('afterbegin', '<div class="bgwash" aria-hidden="true"><i></i><i></i></div><div class="rail-l" aria-hidden="true"></div>' +
+    '<div class="rail-r" aria-hidden="true"><div class="fill"></div><svg viewBox="0 0 54 50"><rect class="rc" x="4" y="4" width="34" height="15" rx="7"/><rect x="4" y="4" width="34" height="15" rx="7" fill="url(#rg)"/>' +
+    '<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>' +
+    '<path d="M38 11.5H46V32" stroke="#8d9096" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="42.5" y="31" width="7" height="17" rx="3" fill="#b98350"/></svg></div>');
+  var rFill = $('.rail-r .fill'), rSvg = $('.rail-r svg'), rBox = $('.rail-r');
+  function rail() {
+    var h = root.scrollHeight - innerHeight, p = h > 0 ? scrollY / h : 0, H = rBox.clientHeight, y = Math.max(0, p * (H - 40));
+    rFill.style.height = y + 'px'; rSvg.style.transform = 'translateY(' + y + 'px)';
+  }
+  addEventListener('scroll', rail, { passive: true }); addEventListener('resize', rail); rail();
+
+  /* Weiches Scrollen mit Trägheit (nur Maus/Trackpad, nicht bei reduzierter Bewegung) */
+  if (!reduce && fine) (function () {
+    var target = scrollY, cur2 = scrollY, raf = 0, ours = false;
+    function max() { return root.scrollHeight - innerHeight; }
+    function loop() {
+      cur2 += (target - cur2) * .085;
+      if (Math.abs(target - cur2) < .4) { cur2 = target; raf = 0; }
+      ours = true; scrollTo(0, cur2);
+      if (raf !== 0 || cur2 !== target) raf = requestAnimationFrame(loop);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+    addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.defaultPrevented) return;
+      var t = e.target, sc = t.closest && t.closest('textarea,select,input[type=range]'); if (sc) return;
+      e.preventDefault();
+      target = Math.max(0, Math.min(max(), target + e.deltaY * (e.deltaMode === 1 ? 34 : 1)));
+      kick();
+    }, { passive: false });
+    addEventListener('scroll', function () { if (ours) { ours = false; return; } if (!raf) { target = cur2 = scrollY; } }, { passive: true });
+    $$('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) { var el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); target = Math.max(0, Math.min(max(), el.getBoundingClientRect().top + scrollY - 90)); kick(); });
+    });
+  })();
+
   /* Kontaktformular: keine Übertragung, nur Bestätigung (Testprojekt) */
   var f = $('#form');
   if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var o = $('#ok'); o.textContent = 'Danke, ' + ($('#name').value || 'wir') + '. Dies ist ein Testprojekt: Es wurde nichts gesendet, aber so würde sich der Betrieb melden.'; o.classList.add('show'); f.reset(); });
