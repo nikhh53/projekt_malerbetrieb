@@ -12,6 +12,8 @@
   var bris;
   function setColor(c, name) {
     cur = c; root.style.setProperty('--paint', c);
+    var n = parseInt(c.slice(1), 16), L = 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255);
+    root.style.setProperty('--on', L > 150 ? '#1b1713' : '#ffffff');
     if (bris) bris.setAttribute('fill', c);
     try { sessionStorage.setItem('paint', c); } catch (e) {}
     $$('[data-color]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.color === c)); });
@@ -38,40 +40,78 @@
       if (e.target.dataset.count) count(e.target);
     });
   }, { threshold: .15 });
-  $$('.rv,[data-count]').forEach(function (el) { io.observe(el); });
+  $$('.rv,[data-count],.drip,.mk').forEach(function (el) { io.observe(el); });
   function count(el) {
     var to = +el.dataset.count, t0 = performance.now(), d = reduce ? 1 : 1600, suf = el.dataset.suffix || '';
     (function f(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e).toLocaleString('de-DE') + suf; if (k < 1) requestAnimationFrame(f); })(t0);
   }
 
-  /* Pinsel-Cursor mit Farbspur */
+  /* Pinsel-Cursor: ein Klick lässt einen Tropfen fallen */
+  var px = innerWidth / 2, py = innerHeight / 2;
   if (fine && !reduce) {
     document.body.insertAdjacentHTML('beforeend',
-      '<canvas id="trail" aria-hidden="true"></canvas>' +
-      '<svg id="brush" viewBox="0 0 60 100" aria-hidden="true"><rect x="24" y="2" width="12" height="44" rx="6" fill="#8a5a33"/><rect x="19" y="42" width="22" height="22" rx="2" fill="#b9b2a5"/><path id="bris" d="M19 64 H41 Q43 84 30 98 Q17 84 19 64 Z" fill="' + cur + '"/></svg>');
+      '<canvas id="drops" aria-hidden="true"></canvas>' +
+      '<svg id="brush" viewBox="0 0 60 116" aria-hidden="true">' +
+      '<defs><linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#7c4f27"/><stop offset=".45" stop-color="#b98350"/><stop offset="1" stop-color="#6e4421"/></linearGradient>' +
+      '<linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#8d9096"/><stop offset=".4" stop-color="#e9ebee"/><stop offset="1" stop-color="#7b7e84"/></linearGradient></defs>' +
+      '<path d="M25 5 Q30 -1 35 5 L38 54 L22 54 Z" fill="url(#wd)"/>' +
+      '<ellipse cx="30" cy="10" rx="2.2" ry="2.8" fill="#2b1a0b" opacity=".6"/>' +
+      '<path d="M21 52 H39 L41 74 H19 Z" fill="url(#mt)"/><path d="M20.2 59 H39.8 M19.6 65 H40.4" stroke="#5f6268" stroke-width="1.4" opacity=".7"/>' +
+      '<path id="bris" d="M19 74 H41 Q45 98 35 113 Q30 117 25 113 Q15 98 19 74 Z" fill="' + cur + '"/>' +
+      '<path d="M24 78 Q22 96 27 112 M30 78 V114 M36 78 Q38 96 33 112" stroke="#000" stroke-opacity=".22" stroke-width="1" fill="none"/>' +
+      '<path d="M22 79 Q21 92 24 103" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg>');
     bris = $('#bris');
-    var tc = $('#trail'), tx = tc.getContext('2d'), br = $('#brush'), px = 0, py = 0, bx = 0, by = 0, lx = null, ly = 0, down = false;
-    var fit = function () { tc.width = innerWidth; tc.height = innerHeight; }; fit(); addEventListener('resize', fit);
-    addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return;
-      px = e.clientX; py = e.clientY; br.style.opacity = 1;
-      if (lx !== null) {
-        var d = Math.hypot(px - lx, py - ly);
-        tx.globalCompositeOperation = 'source-over'; tx.strokeStyle = cur; tx.globalAlpha = .5; tx.lineCap = 'round';
-        tx.lineWidth = Math.max(4, 16 - d * .25);
-        tx.beginPath(); tx.moveTo(lx, ly); tx.lineTo(px, py); tx.stroke();
-      }
-      lx = px; ly = py;
+    var dc = $('#drops'), dx = dc.getContext('2d'), br = $('#brush'), bx = px, by = py, down = false, drops = [];
+    var fit = function () { dc.width = innerWidth; dc.height = innerHeight; }; fit(); addEventListener('resize', fit);
+    addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; px = e.clientX; py = e.clientY; br.style.opacity = 1; });
+    document.addEventListener('mouseleave', function () { br.style.opacity = 0; });
+    addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return; down = true;
+      drops.push({ x: e.clientX, y0: e.clientY, y: e.clientY, vy: 0, r: 5 + Math.random() * 4, t: 0, fall: 140 + Math.random() * 220, c: cur, splat: -1, bits: null });
     });
-    document.addEventListener('mouseleave', function () { br.style.opacity = 0; lx = null; });
-    addEventListener('pointerdown', function () { down = true; }); addEventListener('pointerup', function () { down = false; });
-    (function loop() {
-      bx += (px - bx) * .4; by += (py - by) * .4;
-      br.style.transform = 'translate(' + (bx - 27) + 'px,' + (by - 90) + 'px) rotate(' + (down ? 28 : 38) + 'deg)';
-      tx.globalCompositeOperation = 'destination-out'; tx.globalAlpha = .035; tx.fillRect(0, 0, tc.width, tc.height);
+    addEventListener('pointerup', function () { down = false; });
+    var last = performance.now();
+    (function loop(now) {
+      var dt = Math.min(.05, (now - last) / 1000); last = now;
+      bx += (px - bx) * .45; by += (py - by) * .45;
+      br.style.transform = 'translate(' + (bx - 30) + 'px,' + (by - 114) + 'px) rotate(' + (down ? 24 : 34) + 'deg)';
+      $$('.splat').forEach(function (el) { var d = +el.dataset.depth || 20; el.style.transform = 'translate(' + ((px / innerWidth - .5) * d) + 'px,' + ((py / innerHeight - .5) * d) + 'px)'; });
+      dx.clearRect(0, 0, dc.width, dc.height);
+      drops = drops.filter(function (d) {
+        d.t += dt; var c = d.c;
+        dx.fillStyle = c; dx.strokeStyle = c; dx.lineCap = 'round';
+        if (d.splat < 0) {
+          if (d.t < .22) { dx.globalAlpha = 1; dx.beginPath(); dx.arc(d.x, d.y0 + d.r * .6, d.r * d.t / .22, 0, 7); dx.fill(); return true; }
+          d.vy += 2100 * dt; d.y += d.vy * dt;
+          var len = d.y - d.y0;
+          dx.globalAlpha = 1; dx.lineWidth = d.r * .55; dx.beginPath(); dx.moveTo(d.x, d.y0); dx.lineTo(d.x, d.y); dx.stroke();
+          dx.beginPath(); dx.ellipse(d.x, d.y, d.r, d.r * (1.15 + Math.min(.5, d.vy / 2500)), 0, 0, 7); dx.fill();
+          dx.fillStyle = '#fff'; dx.globalAlpha = .45; dx.beginPath(); dx.arc(d.x - d.r * .3, d.y - d.r * .3, d.r * .25, 0, 7); dx.fill(); dx.globalAlpha = 1;
+          if (len > d.fall || d.y > innerHeight - 8) { d.splat = 0; d.bits = []; for (var i = 0; i < 5; i++) d.bits.push({ vx: (Math.random() - .5) * 360, vy: -120 - Math.random() * 200, x: d.x, y: d.y, r: 1.5 + Math.random() * 2.5 }); }
+          return true;
+        }
+        d.splat += dt; dx.globalAlpha = Math.max(0, 1 - d.splat / 1.8);
+        dx.lineWidth = d.r * .55; dx.beginPath(); dx.moveTo(d.x, d.y0); dx.lineTo(d.x, d.y); dx.stroke();
+        var k = Math.min(1, d.splat / .12); dx.beginPath(); dx.ellipse(d.x, d.y, d.r * (1 + 1.5 * k), d.r * (1.2 - .75 * k), 0, 0, 7); dx.fill();
+        d.bits.forEach(function (b) { b.vy += 1500 * dt; b.x += b.vx * dt; b.y += b.vy * dt; dx.beginPath(); dx.arc(b.x, b.y, b.r, 0, 7); dx.fill(); });
+        dx.globalAlpha = 1; return d.splat < 1.8;
+      });
       requestAnimationFrame(loop);
-    })();
+    })(last);
   }
+  /* Farbtropfen-Kanten zwischen den Abschnitten */
+  function rnd(seed) { var x = seed; return function () { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; }; }
+  function drips() {
+    $$('.drip').forEach(function (el, n) {
+      var w = el.clientWidth || innerWidth, r = rnd(31 + n * 17), step = Math.max(26, w / 26), seg = '';
+      for (var cx = 14 + r() * 20; cx < w - 10; cx += step * (.55 + r() * 1.1)) {
+        var hw = 3 + r() * 6, L = 14 + r() * (r() > .72 ? 62 : 34);
+        seg += 'M' + (cx - hw - 7) + ' 6Q' + (cx - hw) + ' 9 ' + (cx - hw) + ' 20V' + L + 'A' + hw + ' ' + hw + ' 0 0 0 ' + (cx + hw) + ' ' + L + 'V20Q' + (cx + hw) + ' 9 ' + (cx + hw + 7) + ' 6Z';
+      }
+      el.innerHTML = '<svg viewBox="0 0 ' + w + ' 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H' + w + 'V9H0Z' + seg + '"/></svg>';
+    });
+  }
+  drips(); var dt2; addEventListener('resize', function () { clearTimeout(dt2); dt2 = setTimeout(drips, 250); });
   setColor(cur);
 
   /* Wand zum Selbststreichen (Startseite) */
@@ -125,7 +165,7 @@
   $$('.cmp').forEach(function (c) {
     function room(cls, col, dirty) { return '<div class="room ' + cls + '" style="--c:' + col + '"><div class="wl"></div>' + (dirty ? '<div class="dirt"></div>' : '') + '<div class="fl"></div><div class="wn"></div><div class="sh"></div><div class="sf"></div></div>'; }
     c.innerHTML = room('before', c.dataset.before, true) + room('after', c.dataset.after) +
-      '<span class="tag l">Vorher</span><span class="tag r">Nachher</span><div class="grip"></div>' +
+      '<i class="tape"></i><span class="lab l">Vorher</span><span class="lab r">Nachher</span><div class="grip"></div>' +
       '<input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler: ' + (c.dataset.label || '') + '">';
     var inp = $('input', c);
     inp.addEventListener('input', function () { c.style.setProperty('--p', inp.value + '%'); });
