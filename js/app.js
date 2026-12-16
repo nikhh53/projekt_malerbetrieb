@@ -5,43 +5,48 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(pointer: fine)').matches;
   var root = document.documentElement;
-  var cur = '#c4472b', bris = null;
+  var cur = '#c4472b';
   try { cur = sessionStorage.getItem('paint') || cur; } catch (e) {}
 
-  /* Eine Akzentfarbe für die ganze Seite, bleibt beim Seitenwechsel erhalten */
-  function setColor(c) {
+  /* Farbe wählen: gilt auf der ganzen Seite und bleibt beim Seitenwechsel */
+  var bris;
+  function setColor(c, name) {
     cur = c; root.style.setProperty('--paint', c);
     var n = parseInt(c.slice(1), 16), L = 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255);
-    root.style.setProperty('--on', L > 150 ? '#0f1115' : '#ffffff');
+    root.style.setProperty('--on', L > 150 ? '#1b1713' : '#ffffff');
     if (bris) bris.setAttribute('fill', c);
     try { sessionStorage.setItem('paint', c); } catch (e) {}
     $$('[data-color]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.color === c)); });
+    var fn = $('#fanname'); if (fn && name) fn.textContent = name;
   }
   $$('[data-color]').forEach(function (b) {
     b.style.background = b.dataset.color;
-    b.addEventListener('click', function () { setColor(b.dataset.color); });
+    b.addEventListener('click', function () { setColor(b.dataset.color, b.dataset.name); var t = $('#fantext'); if (t && b.dataset.text) t.textContent = b.dataset.text; });
   });
 
+  /* Menü am Handy */
   var mb = $('.menu'), nv = $('header nav');
   if (mb) mb.addEventListener('click', function () { var o = nv.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
 
+  /* Lesefortschritt als Farbstreifen */
   var pg = $('#prog');
   function onScroll() { var h = root.scrollHeight - innerHeight; pg.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  /* Einblenden und Zählen */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('in');
       if (e.target.dataset.count) count(e.target);
     });
   }, { threshold: .15 });
-  $$('.rv,[data-count]').forEach(function (el) { io.observe(el); });
+  $$('.rv,[data-count],.drip,.mk').forEach(function (el) { io.observe(el); });
   function count(el) {
-    var to = +el.dataset.count, t0 = performance.now(), d = reduce ? 1 : 1400, suf = el.dataset.suffix || '';
+    var to = +el.dataset.count, t0 = performance.now(), d = reduce ? 1 : 1600, suf = el.dataset.suffix || '';
     (function f(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e).toLocaleString('de-DE') + suf; if (k < 1) requestAnimationFrame(f); })(t0);
   }
 
-  /* Pinsel als Mauszeiger: folgt ohne Verzögerung, die Spitze sitzt genau auf dem Zeiger */
+  /* Pinsel als Mauszeiger: kein Nachlaufen, die Spitze sitzt genau auf dem Zeiger */
   if (fine && !reduce) {
     document.body.insertAdjacentHTML('beforeend',
       '<svg id="brush" viewBox="0 0 60 116" aria-hidden="true">' +
@@ -52,18 +57,32 @@
       '<path id="bris" d="M19 74 H41 Q45 98 35 113 Q30 117 25 113 Q15 98 19 74 Z" fill="' + cur + '"/>' +
       '<path d="M24 78 Q22 96 27 112 M30 78 V114 M36 78 Q38 96 33 112" stroke="#000" stroke-opacity=".22" stroke-width="1" fill="none"/></svg>');
     bris = $('#bris');
-    var br = $('#brush'), down = false;
+    var br = $('#brush'), down = false, sp = $$('.splat');
     addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
       br.style.opacity = 1;
       br.style.transform = 'translate(' + (e.clientX - 13) + 'px,' + (e.clientY - 49) + 'px) rotate(' + (down ? 16 : 24) + 'deg)';
+      sp.forEach(function (el) { var d = +el.dataset.depth || 20; el.style.transform = 'translate(' + ((e.clientX / innerWidth - .5) * d) + 'px,' + ((e.clientY / innerHeight - .5) * d) + 'px)'; });
     }, { passive: true });
     document.addEventListener('mouseleave', function () { br.style.opacity = 0; });
     addEventListener('pointerdown', function () { down = true; }); addEventListener('pointerup', function () { down = false; });
   }
+  /* Farbtropfen-Kanten zwischen den Abschnitten */
+  function rnd(seed) { var x = seed; return function () { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; }; }
+  function drips() {
+    $$('.drip').forEach(function (el, n) {
+      var w = el.clientWidth || innerWidth, r = rnd(31 + n * 17), step = Math.max(26, w / 26), seg = '';
+      for (var cx = 14 + r() * 20; cx < w - 10; cx += step * (.55 + r() * 1.1)) {
+        var hw = 3 + r() * 6, L = 14 + r() * (r() > .72 ? 62 : 34);
+        seg += 'M' + (cx - hw - 7) + ' 6Q' + (cx - hw) + ' 9 ' + (cx - hw) + ' 20V' + L + 'A' + hw + ' ' + hw + ' 0 0 0 ' + (cx + hw) + ' ' + L + 'V20Q' + (cx + hw) + ' 9 ' + (cx + hw + 7) + ' 6Z';
+      }
+      el.innerHTML = '<svg viewBox="0 0 ' + w + ' 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H' + w + 'V9H0Z' + seg + '"/></svg>';
+    });
+  }
+  drips(); var dt2; addEventListener('resize', function () { clearTimeout(dt2); dt2 = setTimeout(drips, 250); });
   setColor(cur);
 
-  /* Wand zum Selbststreichen */
+  /* Wand zum Selbststreichen (Startseite) */
   var wall = $('#wall');
   if (wall) (function () {
     var pl = $('#plaster'), pc = $('#paint'), px = pc.getContext('2d'), W, H, N = 36, hit, cells;
@@ -73,7 +92,7 @@
       var r = wall.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
       [pl, pc].forEach(function (c) { c.width = W * d; c.height = H * d; }); px.setTransform(d, 0, 0, d, 0, 0);
       var g = pl.getContext('2d'), im = g.createImageData(pl.width, pl.height), dd = im.data;
-      for (var i = 0; i < dd.length; i += 4) { var n = 228 + Math.random() * 22 - 11; dd[i] = n; dd[i + 1] = n - 6; dd[i + 2] = n - 18; dd[i + 3] = 255; }
+      for (var i = 0; i < dd.length; i += 4) { var n = 228 + Math.random() * 26 - 13; dd[i] = n; dd[i + 1] = n - 6; dd[i + 2] = n - 18; dd[i + 3] = 255; }
       g.putImageData(im, 0, 0); reset(true);
     }
     function reset(q) { px.clearRect(0, 0, W, H); hit = new Uint8Array(N * N); cells = 0; upd(); if (!q) say(''); $('#hint').style.opacity = 1; }
@@ -97,11 +116,12 @@
       if (rolling) return; $('#hint').style.opacity = 0;
       function done() { px.globalAlpha = 1; px.fillStyle = cur; px.fillRect(0, 0, W, H); hit.fill(1); cells = N * N; upd(); rolling = false; }
       if (reduce) { done(); return; } rolling = true;
-      var y = 0, rh = H * .1, t0 = performance.now(), dur = 1500;
+      var y = 0, rh = H * .12, t0 = performance.now(), dur = 1600;
       (function f(t) {
-        var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, ny = e * (H + rh);
+        var k = Math.min(1, (t - t0) / dur), ny = k * (H + rh);
         px.globalAlpha = .92; px.fillStyle = cur; px.fillRect(0, y - 2, W, ny - y + rh * .6); px.globalAlpha = 1;
-        cells = Math.max(cells, Math.round(e * N * N)); upd(); y = ny;
+        for (var i = 0; i < 6; i++) { px.fillStyle = 'rgba(0,0,0,.05)'; px.fillRect(Math.random() * W, y, 2 + Math.random() * 6, ny - y + rh * .6); }
+        cells = Math.max(cells, Math.round(k * N * N)); upd(); y = ny;
         if (k < 1) requestAnimationFrame(f); else done();
       })(t0);
     });
@@ -109,23 +129,14 @@
     size(); var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 250); });
   })();
 
-  /* Vorher/Nachher-Regler */
+  /* Vorher/Nachher-Regler: Zimmer entstehen aus data-before / data-after */
   $$('.cmp').forEach(function (c) {
     function room(cls, col, dirty) { return '<div class="room ' + cls + '" style="--c:' + col + '"><div class="wl"></div>' + (dirty ? '<div class="dirt"></div>' : '') + '<div class="fl"></div><div class="wn"></div><div class="sh"></div><div class="sf"></div></div>'; }
     c.innerHTML = room('before', c.dataset.before, true) + room('after', c.dataset.after) +
-      '<span class="lab l">Vorher</span><span class="lab r">Nachher</span><div class="grip"></div>' +
+      '<i class="tape"></i><span class="lab l">Vorher</span><span class="lab r">Nachher</span><div class="grip"></div>' +
       '<input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler: ' + (c.dataset.label || '') + '">';
     var inp = $('input', c);
     inp.addEventListener('input', function () { c.style.setProperty('--p', inp.value + '%'); });
-  });
-
-  /* Ablauf: Reiter */
-  var steps = $$('.step');
-  steps.forEach(function (s) {
-    s.addEventListener('click', function () {
-      steps.forEach(function (o) { o.setAttribute('aria-selected', String(o === s)); });
-      $$('.panel').forEach(function (p) { p.hidden = p.dataset.i !== s.dataset.i; });
-    });
   });
 
   /* Farbmengen-Rechner */
