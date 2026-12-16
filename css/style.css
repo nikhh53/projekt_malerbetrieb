@@ -162,3 +162,20 @@ footer .mega{font:900 clamp(60px,15.5vw,250px)/.78 "Inter Display",Impact,sans-s
 .drip.p2{color:var(--paper2)}
 
 .hero h1{pointer-events:none}
+
+/* Hero: Farbfächer */
+.hero2{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:calc(100vh - 76px);padding-top:30px;padding-bottom:150px}
+.hero2 h1{font-size:clamp(54px,9.4vw,150px);margin-bottom:30px;position:relative;z-index:2}
+.hero2 .lead{margin-bottom:34px}
+.fan2{position:relative;height:clamp(400px,50vw,620px);margin-right:-2vw}
+.fp{position:absolute;left:50%;bottom:-130px;width:clamp(84px,9.6vw,134px);height:clamp(380px,46vw,600px);margin-left:calc(clamp(84px,9.6vw,134px)/-2);transform-origin:50% 100%;border:0;border-radius:999px 999px 10px 10px;transform:rotate(var(--a));box-shadow:0 0 0 6px var(--paper),0 14px 30px #0004;transition:transform .55s var(--ease);color:#fff;padding:0;text-align:left}
+.fp:hover,.fp:focus-visible{transform:rotate(var(--a)) translateY(-16px)}
+.fp[aria-pressed=true]{transform:rotate(var(--a)) translateY(-34px)}
+.fp .code{position:absolute;left:14px;top:20px;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.fp .nm{position:absolute;left:14px;top:42px;font:900 20px "Inter Display",Impact,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.flab{position:absolute;left:2%;top:-6px;background:#fff;padding:14px 18px;border-radius:10px;box-shadow:0 14px 30px #0003;transform:rotate(-3deg);z-index:8;color:#1b1713}
+.flab b{display:block;font:900 26px "Inter Display",Impact,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+@media (max-width:900px){.hero2{grid-template-columns:1fr;min-height:0;padding-bottom:120px}.fan2{height:420px;margin:0}.fp{height:400px}.hero2 h1{font-size:clamp(48px,14vw,90px)}}
+.hero2 .lead{max-width:23em}
+.hero2 .fan2{margin-left:2vw}
+.flab .mono{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6a6358}

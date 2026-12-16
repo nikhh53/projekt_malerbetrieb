@@ -17,7 +17,7 @@
     if (bris) bris.setAttribute('fill', c);
     try { sessionStorage.setItem('paint', c); } catch (e) {}
     $$('[data-color]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.color === c)); });
-    var fn = $('#fanname'); if (fn && name) fn.textContent = name;
+    var pr = $('.fp[aria-pressed="true"]'), fl = $('#flabn'); if (pr && fl) fl.textContent = pr.dataset.name + ' ' + pr.dataset.code;
   }
   $$('[data-color]').forEach(function (b) {
     b.style.background = b.dataset.color;
