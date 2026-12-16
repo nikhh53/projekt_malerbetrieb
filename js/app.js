@@ -70,14 +70,14 @@
     document.addEventListener('mouseleave', function () { br.style.opacity = 0; });
     addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'touch') return; down = true;
-      drops.push({ x: e.clientX, y0: e.clientY, y: e.clientY, vy: 0, r: 5 + Math.random() * 4, t: 0, fall: 140 + Math.random() * 220, c: cur, splat: -1, bits: null });
+      drops.push({ x: e.clientX, y0: e.clientY, y: e.clientY, vy: 0, r: 3.5 + Math.random() * 2.5, t: 0, fall: 140 + Math.random() * 220, c: cur, splat: -1, bits: null });
     });
     addEventListener('pointerup', function () { down = false; });
     var last = performance.now();
     (function loop(now) {
       var dt = Math.min(.05, (now - last) / 1000); last = now;
-      bx += (px - bx) * .45; by += (py - by) * .45;
-      br.style.transform = 'translate(' + (bx - 30) + 'px,' + (by - 114) + 'px) rotate(' + (down ? 24 : 34) + 'deg)';
+      var k = 1 - Math.pow(.0005, dt); bx += (px - bx) * k; by += (py - by) * k;
+      br.style.transform = 'translate(' + (bx - 13) + 'px,' + (by - 49) + 'px) rotate(' + (down ? 18 : 26) + 'deg)';
       $$('.splat').forEach(function (el) { var d = +el.dataset.depth || 20; el.style.transform = 'translate(' + ((px / innerWidth - .5) * d) + 'px,' + ((py / innerHeight - .5) * d) + 'px)'; });
       dx.clearRect(0, 0, dc.width, dc.height);
       drops = drops.filter(function (d) {

@@ -37,9 +37,8 @@ nav a{isolation:isolate}
 .btn:before{content:"";position:absolute;inset:0;background:var(--paint);z-index:-1;border-radius:4px;clip-path:inset(0 100% 0 0);transition:clip-path .65s cubic-bezier(.45,0,.25,1),background .5s}
 .btn:hover,.btn:focus-visible{color:var(--on)}
 .btn:hover:before,.btn:focus-visible:before{clip-path:inset(0 0 0 0)}
-.roll{position:absolute;top:-13px;bottom:-13px;left:0;width:26px;margin-left:-13px;opacity:0;pointer-events:none;z-index:2}
-.roll:before{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(90deg,#0000003d,#ffffff55 30%,#0000 58%,#0000003d),var(--paint);box-shadow:0 7px 14px #0005;border:2px solid #0000002e}
-.roll:after{content:"";position:absolute;left:50%;margin-left:-3px;top:-30px;width:6px;height:22px;background:#8a8f96;border-radius:3px;box-shadow:0 -15px 0 2px #7a4a22}
+.roll{position:absolute;top:-5px;bottom:-5px;left:0;width:11px;margin-left:-5px;opacity:0;pointer-events:none;z-index:2}
+.roll:before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,#00000040,#ffffff40 40%,#00000030),var(--paint);box-shadow:0 3px 8px #0003}
 .btn:hover .roll,.btn:focus-visible .roll{animation:rollx .65s cubic-bezier(.45,0,.25,1) forwards}
 @keyframes rollx{0%{left:0;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
@@ -158,10 +157,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer a{margin-right:18px}
 footer .mega{font:900 clamp(60px,15.5vw,250px)/.78 "Inter Display",Impact,sans-serif;letter-spacing:-.06em;text-transform:uppercase;color:var(--paint);white-space:nowrap;margin:40px 0 -2.4vw 4vw;transition:color .5s}
 .note{margin-top:30px;font-size:13px;opacity:.7;max-width:46em}
-.rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
-#brush{position:fixed;left:0;top:0;width:60px;height:116px;pointer-events:none;z-index:95;will-change:transform;opacity:0;transform-origin:50% 100%;filter:drop-shadow(5px 8px 5px #0004)}
+#brush{position:fixed;left:0;top:0;width:26px;height:50px;pointer-events:none;z-index:95;will-change:transform;opacity:0;transform-origin:50% 100%;filter:drop-shadow(2px 3px 2px #0003)}
 #drops{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:92}
 @media (pointer:coarse){#brush,#drops{display:none}}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -169,3 +168,4 @@ footer .mega{font:900 clamp(60px,15.5vw,250px)/.78 "Inter Display",Impact,sans-s
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}#brush,#drops{display:none}.drip path{transform:none}.mk:before{-webkit-mask-position:0 0;mask-position:0 0}}
 .drip.p2{color:var(--paper2)}
 @media (prefers-reduced-motion:reduce){.roll{display:none}.btn:before{clip-path:inset(0 100% 0 0)}.btn:hover:before{clip-path:inset(0)}}
+.hero h1{pointer-events:none}
