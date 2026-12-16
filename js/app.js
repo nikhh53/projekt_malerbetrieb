@@ -130,7 +130,85 @@
 
   /* Vorher/Nachher-Regler: Zimmer entstehen aus data-before / data-after */
   $$('.cmp').forEach(function (c) {
-    function room(cls, col, dirty) { return '<div class="room ' + cls + '" style="--c:' + col + '"><div class="wl"></div>' + (dirty ? '<div class="dirt"></div>' : '') + '<div class="fl"></div><div class="wn"></div><div class="sh"></div><div class="sf"></div></div>'; }
+    var uid = 0;
+    function room(cls, col, dirty) {
+      var u = 'r' + (uid++), s = '';
+      function a(x) { s += x; }
+      a('<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
+        '<filter id="' + u + 'n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .5 0"/></filter>' +
+        '<filter id="' + u + 'p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .08  0 0 0 1.6 -.55"/></filter>' +
+        '<filter id="' + u + 'b"><feGaussianBlur stdDeviation="14"/></filter><filter id="' + u + 'b2"><feGaussianBlur stdDeviation="5"/></filter><filter id="' + u + 'b3"><feGaussianBlur stdDeviation="2"/></filter>' +
+        '<linearGradient id="' + u + 'sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc0e6"/><stop offset="1" stop-color="#dcecf6"/></linearGradient>' +
+        '<radialGradient id="' + u + 'lt" cx=".62" cy=".42" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>' +
+        '<linearGradient id="' + u + 'fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9784a"/><stop offset="1" stop-color="#c79563"/></linearGradient>' +
+        '<linearGradient id="' + u + 'sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34436a"/><stop offset="1" stop-color="#1c2540"/></linearGradient>' +
+        '<clipPath id="' + u + 'fc"><polygon points="0,600 210,400 650,400 800,600"/></clipPath><clipPath id="' + u + 'bw"><rect x="210" y="110" width="440" height="290"/></clipPath>' +
+        '</defs>');
+      /* Wände, Decke, Boden */
+      a('<polygon points="0,0 800,0 650,110 210,110" fill="#f4f1ea"/>');
+      a('<rect x="210" y="110" width="440" height="290" fill="' + col + '"/>');
+      a('<polygon points="0,0 210,110 210,400 0,600" fill="' + col + '"/><polygon points="0,0 210,110 210,400 0,600" fill="#000" opacity=".16"/>');
+      a('<polygon points="800,0 650,110 650,400 800,600" fill="' + col + '"/><polygon points="800,0 650,110 650,400 800,600" fill="#000" opacity=".28"/>');
+      a('<polygon points="0,600 210,400 650,400 800,600" fill="url(#' + u + 'fl)"/>');
+      /* Dielen in Perspektive */
+      a('<g clip-path="url(#' + u + 'fc)">');
+      for (var i = -6; i <= 14; i++) {
+        var x1 = 210 + i * 32, x0 = 400 + (x1 - 430) * 2.6 - (i > 4 ? 0 : 0);
+        a('<line x1="' + x1 + '" y1="400" x2="' + (430 + (x1 - 430) * 3.2) + '" y2="600" stroke="#6b4526" stroke-opacity=".38" stroke-width="1.3"/>');
+      }
+      [418, 440, 470, 510, 560].forEach(function (y) { a('<line x1="' + (210 - (y - 400) * 1.05) + '" y1="' + y + '" x2="' + (650 + (y - 400) * 0.75) + '" y2="' + y + '" stroke="#6b4526" stroke-opacity=".22"/>'); });
+      a('</g>');
+      /* Sockelleisten */
+      a('<rect x="210" y="384" width="440" height="16" fill="#f7f5ef"/><rect x="210" y="399" width="440" height="3" fill="#000" opacity=".25"/>');
+      a('<polygon points="0,570 210,384 210,400 0,600" fill="#e9e6df"/><polygon points="800,570 650,384 650,400 800,600" fill="#d6d3cc"/>');
+      if (dirty) {
+        a('<g clip-path="url(#' + u + 'bw)">' +
+          '<ellipse cx="640" cy="120" rx="90" ry="60" fill="#5a4220" opacity=".5" filter="url(#' + u + 'b)"/>' +
+          '<ellipse cx="300" cy="360" rx="120" ry="36" fill="#6d5a3a" opacity=".35" filter="url(#' + u + 'b)"/>' +
+          '<path d="M520 118 q10 40 4 78 M520 118 q22 18 30 52" stroke="#6b5434" stroke-width="22" opacity=".18" fill="none" filter="url(#' + u + 'b2)"/>' +
+          '<rect x="210" y="110" width="440" height="290" filter="url(#' + u + 'p)" opacity=".8"/>' +
+          '<path d="M300 112 l10 30 -8 22 14 26 -6 30" stroke="#3a2c1a" stroke-width="1.6" fill="none" opacity=".7"/>' +
+          '<path d="M600 350 l-14 -28 12 -20 -8 -26" stroke="#3a2c1a" stroke-width="1.4" fill="none" opacity=".6"/>' +
+          '<path d="M232 128 q18 -8 30 6 q-6 18 -22 12 z" fill="#f0e8d2" opacity=".85" stroke="#000" stroke-opacity=".25"/>' +
+          '<path d="M575 292 q20 -10 32 8 q-4 20 -26 10 z" fill="#efe5cd" opacity=".8" stroke="#000" stroke-opacity=".25"/>' +
+          '<path d="M300 300 h38 M420 150 h26" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/></g>');
+        a('<polygon points="0,0 800,0 650,110 210,110" fill="#c9bea4" opacity=".35"/><ellipse cx="640" cy="112" rx="70" ry="14" fill="#2b2418" opacity=".45" filter="url(#' + u + 'b2)"/>');
+        a('<rect width="800" height="600" fill="#9c8a5c" opacity=".12"/>');
+      }
+      /* Fenster */
+      a('<rect x="468" y="158" width="150" height="170" fill="#fff"/><rect x="480" y="170" width="126" height="146" fill="url(#' + u + 'sky)"/>' +
+        '<ellipse cx="520" cy="205" rx="30" ry="11" fill="#fff" opacity=".85" filter="url(#' + u + 'b3)"/><ellipse cx="575" cy="232" rx="22" ry="8" fill="#fff" opacity=".7" filter="url(#' + u + 'b3)"/>' +
+        '<rect x="541" y="170" width="6" height="146" fill="#fff"/><rect x="480" y="239" width="126" height="6" fill="#fff"/>' +
+        '<rect x="458" y="328" width="170" height="10" fill="#fbfaf6"/><rect x="458" y="337" width="170" height="4" fill="#000" opacity=".22"/>' +
+        '<rect x="468" y="158" width="150" height="170" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>');
+      /* Lichtfleck auf dem Boden */
+      a('<polygon points="470,402 606,402 700,560 520,560" fill="#fff" opacity=".2" filter="url(#' + u + 'b2)"/>');
+      /* Regal */
+      a('<rect x="250" y="190" width="150" height="9" fill="#7a5a3a"/><rect x="250" y="199" width="150" height="5" fill="#000" opacity=".25" filter="url(#' + u + 'b3)"/>' +
+        '<rect x="268" y="150" width="14" height="40" fill="#c9553a"/><rect x="284" y="156" width="12" height="34" fill="#e8c66a"/><rect x="298" y="146" width="16" height="44" fill="#4d6d5a"/>' +
+        '<ellipse cx="370" cy="178" rx="14" ry="12" fill="#e9e2d3"/><rect x="360" y="160" width="20" height="6" fill="#e9e2d3"/><path d="M370 160 q-10 -26 -22 -30 M370 160 q8 -28 22 -32" stroke="#3f6b45" stroke-width="3" fill="none"/>');
+      /* Bild */
+      a('<rect x="262" y="236" width="0" height="0"/>');
+      /* Sofa */
+      a('<ellipse cx="342" cy="402" rx="140" ry="12" fill="#000" opacity=".4" filter="url(#' + u + 'b2)"/>' +
+        '<rect x="226" y="296" width="232" height="92" rx="18" fill="url(#' + u + 'sf)"/>' +
+        '<rect x="214" y="330" width="40" height="70" rx="14" fill="#2a3556"/><rect x="430" y="330" width="40" height="70" rx="14" fill="#2a3556"/>' +
+        '<rect x="248" y="336" width="90" height="58" rx="10" fill="#3a4a74"/><rect x="342" y="336" width="90" height="58" rx="10" fill="#3a4a74"/>' +
+        '<rect x="262" y="306" width="46" height="40" rx="8" fill="#e8c66a" transform="rotate(-8 285 326)"/><rect x="378" y="310" width="44" height="38" rx="8" fill="#c9553a" transform="rotate(7 400 329)"/>' +
+        '<rect x="232" y="394" width="8" height="12" fill="#1a1a1a"/><rect x="444" y="394" width="8" height="12" fill="#1a1a1a"/>');
+      /* Teppich */
+      a('<polygon points="260,440 590,440 640,540 205,540" fill="#e8dfcc" opacity=".92"/><polygon points="260,440 590,440 640,540 205,540" fill="none" stroke="#b9a98a" stroke-width="3"/>');
+      /* Stehlampe */
+      a('<ellipse cx="690" cy="470" rx="26" ry="6" fill="#000" opacity=".3" filter="url(#' + u + 'b3)"/><rect x="687" y="250" width="4" height="220" fill="#222"/><path d="M668 262 L710 262 L702 226 L676 226 Z" fill="#f1e6c8"/>');
+      /* Wandtextur und Licht */
+      a('<rect x="0" y="0" width="800" height="400" filter="url(#' + u + 'n)" opacity=".5" style="mix-blend-mode:multiply" clip-path="url(#' + u + 'bw)"/>');
+      if (!dirty) {
+        a('<rect x="210" y="110" width="440" height="290" fill="#fff" opacity=".05"/>');
+      }
+      a('<rect width="800" height="600" fill="url(#' + u + 'lt)" style="mix-blend-mode:soft-light"/><rect width="800" height="600" fill="url(#' + u + 'lt)" opacity=".35"/>');
+      a('</svg>');
+      return '<div class="room ' + cls + '">' + s + '</div>';
+    }
     c.innerHTML = room('before', c.dataset.before, true) + room('after', c.dataset.after) +
       '<i class="tape"></i><span class="lab l">Vorher</span><span class="lab r">Nachher</span><div class="grip"></div>' +
       '<input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Regler: ' + (c.dataset.label || '') + '">';
