@@ -57,12 +57,11 @@
       '<path id="bris" d="M19 74 H41 Q45 98 35 113 Q30 117 25 113 Q15 98 19 74 Z" fill="' + cur + '"/>' +
       '<path d="M24 78 Q22 96 27 112 M30 78 V114 M36 78 Q38 96 33 112" stroke="#000" stroke-opacity=".22" stroke-width="1" fill="none"/></svg>');
     bris = $('#bris');
-    var br = $('#brush'), down = false, sp = $$('.splat');
+    var br = $('#brush'), down = false;
     addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
       br.style.opacity = 1;
       br.style.transform = 'translate(' + (e.clientX - 13) + 'px,' + (e.clientY - 49) + 'px) rotate(' + (down ? 16 : 24) + 'deg)';
-      sp.forEach(function (el) { var d = +el.dataset.depth || 20; el.style.transform = 'translate(' + ((e.clientX / innerWidth - .5) * d) + 'px,' + ((e.clientY / innerHeight - .5) * d) + 'px)'; });
     }, { passive: true });
     document.addEventListener('mouseleave', function () { br.style.opacity = 0; });
     addEventListener('pointerdown', function () { down = true; }); addEventListener('pointerup', function () { down = false; });

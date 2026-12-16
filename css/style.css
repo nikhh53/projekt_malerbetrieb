@@ -44,8 +44,6 @@ nav a{isolation:isolate}
 .hero{padding-top:34px;padding-bottom:90px;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(20px,3vw,50px);align-items:center;min-height:calc(100vh - 76px)}
 .hero h1{margin:0 0 34px;padding-top:.14em;position:relative;z-index:2;margin-right:-12vw}
 .hero .lead{margin:0 0 34px}
-.splat{position:absolute;pointer-events:none;color:var(--paint);transition:color .5s;z-index:0}
-.splat svg{display:block;width:100%;height:auto}
 .stage{position:relative}
 .wall{position:relative;aspect-ratio:5/6;max-height:72vh;width:100%;background:#e0d7c5;box-shadow:0 24px 50px #1b171344,0 2px 0 #fff8 inset;transform:rotate(1.6deg);transition:transform .6s var(--ease)}
 .wall:hover{transform:rotate(.6deg)}
