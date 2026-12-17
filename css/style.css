@@ -241,21 +241,35 @@ background-image:repeating-linear-gradient(to bottom,#1b1713 0 1.5px,transparent
 .ill1 .sk{fill:#f7f5ef;stroke:#1b1713;stroke-width:1.5}
 .card:hover .ill1 .f,.card:focus-within .ill1 .f{transform:scaleY(1)}
 .card:hover .ill1 .rl,.card:focus-within .ill1 .rl{transform:translateY(102px)}
-/* 2 Fassaden: Farbe steigt am Haus hoch, Fenster gehen nacheinander an, Gerüst wackelt kurz */
-.ill2 .f{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1.5s cubic-bezier(.6,.1,.2,1),fill .5s}
-.ill2 .wi{fill:#1b1713;transition:fill .4s calc(.5s + var(--i)*.14s)}
+/* 2 Fassaden: Strichmännchen laufen am Gerüst entlang und streichen das Haus */
+.ill2 .fu,.ill2 .fl{clip-path:inset(0 100% 0 0);transition:clip-path 2.2s linear,fill .5s}
+.ill2 .fl{transition-delay:.3s,0s}
+.ill2 .wi{fill:#1b1713;transition:fill .5s}
 .ill2 .dr{fill:#1b1713}
-.ill2 .sc{transition:opacity .5s,transform .8s}
-.card:hover .ill2 .f,.card:focus-within .ill2 .f{transform:scaleY(1)}
-.card:hover .ill2 .wi,.card:focus-within .ill2 .wi{fill:#fff6d2}
-.card:hover .ill2 .sc,.card:focus-within .ill2 .sc{opacity:0;transform:translateY(-10px)}
-/* 3 Lack und Holz: Pinselzug lackiert das Holz, danach läuft ein Glanzstreifen darüber */
-.ill3 svg{clip-path:inset(0 4.7% 0 4.7%)}
-.ill3 .lq{fill:var(--paint);opacity:.82;clip-path:polygon(0 0,0 0,-14% 100%,0 100%);transition:clip-path 1.3s cubic-bezier(.5,.1,.2,1),fill .5s;mix-blend-mode:multiply}
+.ill2 .pm{transform:translateX(0)}
+.ill2 .ro{fill:var(--paint);stroke:#1b1713;stroke-width:1.2;transition:fill .5s}
+.card:hover .ill2 .fu,.card:focus-within .ill2 .fu,.card:hover .ill2 .fl,.card:focus-within .ill2 .fl{clip-path:inset(0 0 0 0)}
+.card:hover .ill2 .pa,.card:focus-within .ill2 .pa{animation:walk 2.2s linear forwards}
+.card:hover .ill2 .pb,.card:focus-within .ill2 .pb{animation:walk 2.2s .3s linear both}
+.card:hover .ill2 .bob,.card:focus-within .ill2 .bob{animation:bob .3s ease-in-out infinite alternate}
+.card:hover .ill2 .wi,.card:focus-within .ill2 .wi{fill:#fff6d2;transition-delay:2.3s}
+@keyframes walk{from{transform:translateX(0)}to{transform:translateX(254px)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
+/* 3 Lack und Holz: Pinsel streicht Diele für Diele hin und her */
+.ill3 svg{clip-path:inset(0 4.7% 0 4.7%);overflow:visible}
+.ill3 .lp{fill:var(--paint);opacity:.85;mix-blend-mode:multiply;transform-box:fill-box;transform:scaleX(0);transition:transform .55s linear,fill .5s}
+.ill3 .lp0,.ill3 .lp2{transform-origin:left}.ill3 .lp1,.ill3 .lp3{transform-origin:right}
 .ill3 .sh{fill:#fff;opacity:0}
-.card:hover .ill3 .lq,.card:focus-within .ill3 .lq{clip-path:polygon(0 0,114% 0,100% 100%,0 100%)}
-.card:hover .ill3 .sh,.card:focus-within .ill3 .sh{animation:shine 1.2s 1.1s ease-out forwards}
+.ill3 .br{transform:translate(20px,30px);opacity:0;transition:opacity .3s}
+.ill3 .bh{fill:var(--paint);stroke:#1b1713;stroke-width:1;transition:fill .5s}
+.card:hover .ill3 .lp,.card:focus-within .ill3 .lp{transform:scaleX(1)}
+.card:hover .ill3 .lp1,.card:focus-within .ill3 .lp1{transition-delay:.6s}
+.card:hover .ill3 .lp2,.card:focus-within .ill3 .lp2{transition-delay:1.2s}
+.card:hover .ill3 .lp3,.card:focus-within .ill3 .lp3{transition-delay:1.8s}
+.card:hover .ill3 .br,.card:focus-within .ill3 .br{opacity:1;animation:strokes 2.4s linear forwards}
+.card:hover .ill3 .sh,.card:focus-within .ill3 .sh{animation:shine 1.2s 2.5s ease-out forwards}
+@keyframes strokes{0%{transform:translate(20px,34px)}23%{transform:translate(272px,34px)}25%{transform:translate(272px,72px)}48%{transform:translate(28px,72px)}50%{transform:translate(28px,110px)}73%{transform:translate(272px,110px)}75%{transform:translate(272px,148px)}98%{transform:translate(28px,148px)}100%{transform:translate(28px,148px);opacity:0}}
 @keyframes shine{0%{transform:skewX(-18deg) translateX(0);opacity:.7}100%{transform:skewX(-18deg) translateX(520px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.ill1 .f,.ill2 .f{transform:scaleY(1)}.ill3 .lq{clip-path:none}}
+@media (prefers-reduced-motion:reduce){.ill1 .f{transform:scaleY(1)}.ill2 .fu,.ill2 .fl{clip-path:none}.ill3 .lp{transform:none}.ill3 .br{display:none}}
 article.card{justify-content:flex-start}
 article.card .ill{position:relative;left:auto;right:auto;top:auto;height:150px;margin:0 0 26px}
