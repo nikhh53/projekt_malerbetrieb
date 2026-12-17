@@ -257,3 +257,5 @@ background-image:repeating-linear-gradient(to bottom,#1b1713 0 1.5px,transparent
 .card:hover .ill3 .sh,.card:focus-within .ill3 .sh{animation:shine 1.2s 1.1s ease-out forwards}
 @keyframes shine{0%{transform:skewX(-18deg) translateX(0);opacity:.7}100%{transform:skewX(-18deg) translateX(520px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ill1 .f,.ill2 .f{transform:scaleY(1)}.ill3 .lq{clip-path:none}}
+article.card{justify-content:flex-start}
+article.card .ill{position:relative;left:auto;right:auto;top:auto;height:150px;margin:0 0 26px}
