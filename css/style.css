@@ -234,13 +234,14 @@ background-image:repeating-linear-gradient(to bottom,#1b1713 0 1.5px,transparent
 .card .ill svg{width:100%;height:100%;overflow:visible}
 .ill .w{fill:#ece4d2;stroke:#1b1713;stroke-width:2}
 .ill .f{fill:var(--paint);transition:fill .5s}
-/* 1 Innenräume: Farbroller streicht die Wand von oben nach unten */
-.ill1 .f{transform-box:fill-box;transform-origin:top;transform:scaleY(0);transition:transform 1.4s cubic-bezier(.5,.1,.2,1),fill .5s}
-.ill1 .rl{transform:translateY(0);transition:transform 1.4s cubic-bezier(.5,.1,.2,1)}
+/* 1 Innenräume: Roller und Farbkante hängen an derselben Zahl --r */
+@property --r{syntax:'<number>';inherits:true;initial-value:0}
+.ill1{--r:0;transition:--r .6s ease-out}
+.card:hover .ill1,.card:focus-within .ill1{--r:1;transition:--r 2.4s cubic-bezier(.45,0,.25,1)}
+.ill1 .f{clip-path:inset(0 0 calc((1 - var(--r)) * 100%) 0)}
+.ill1 .rl{transform:translateY(calc(14px + 148px * var(--r)))}
 .ill1 .rb{fill:var(--paint);stroke:#1b1713;stroke-width:2;transition:fill .5s}
 .ill1 .sk{fill:#f7f5ef;stroke:#1b1713;stroke-width:1.5}
-.card:hover .ill1 .f,.card:focus-within .ill1 .f{transform:scaleY(1)}
-.card:hover .ill1 .rl,.card:focus-within .ill1 .rl{transform:translateY(102px)}
 /* Fassaden und Lack: Alles hängt an EINER animierten Zahl (--q bzw. --p), Figuren, Pinsel und Farbfläche laufen dadurch exakt im Gleichschritt */
 @property --q{syntax:'<number>';inherits:true;initial-value:0}
 @property --p{syntax:'<number>';inherits:true;initial-value:0}
@@ -280,6 +281,6 @@ background-image:repeating-linear-gradient(to bottom,#1b1713 0 1.5px,transparent
 .ill3 .br5{transform:translate(calc(330px - 360px * clamp(0,calc(var(--p) - 5),1)),206px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 5) * 1000),1) * clamp(0,calc((6 - var(--p)) * 1000),1))}
 .ill3 .bh{fill:var(--paint);stroke:#1b1713;stroke-width:1;transition:fill .5s}
 .ill3 .sh{fill:#fff;transform:translateX(calc(-70px + 400px * clamp(0,calc(var(--p) - 6),1))) skewX(-18deg);opacity:calc(.7 * var(--h) * clamp(0,calc((var(--p) - 6) * 1000),1) * (1 - clamp(0,calc(var(--p) - 6),1)))}
-@media (prefers-reduced-motion:reduce){.ill1 .f{transform:scaleY(1)}.ill2{--q:1.15}.ill3{--p:7}.ill3 .br,.ill3 .sh{display:none}.ill2 .bob{animation:none}}
+@media (prefers-reduced-motion:reduce){.ill1{--r:1}.ill2{--q:1.15}.ill3{--p:7}.ill3 .br,.ill3 .sh{display:none}.ill2 .bob{animation:none}}
 article.card{justify-content:flex-start}
 article.card .ill{position:relative;left:auto;right:auto;top:auto;height:150px;margin:0 0 26px}
