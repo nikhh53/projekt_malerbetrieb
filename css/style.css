@@ -234,12 +234,26 @@ background-image:repeating-linear-gradient(to bottom,#1b1713 0 1.5px,transparent
 .card .ill svg{width:100%;height:100%;overflow:visible}
 .ill .w{fill:#ece4d2;stroke:#1b1713;stroke-width:2}
 .ill .f{fill:var(--paint);transition:fill .5s}
-/* 1 Innenräume: Roller und Farbkante hängen an derselben Zahl --r */
+/* 1 Innenräume: schmaler Roller fährt Bahn für Bahn hoch und runter, Farbkante und Roller hängen an derselben Zahl --r */
 @property --r{syntax:'<number>';inherits:true;initial-value:0}
-.ill1{--r:0;transition:--r .6s ease-out}
-.card:hover .ill1,.card:focus-within .ill1{--r:1;transition:--r 2.4s cubic-bezier(.45,0,.25,1)}
-.ill1 .f{clip-path:inset(0 0 calc((1 - var(--r)) * 100%) 0)}
-.ill1 .rl{transform:translateY(calc(14px + 148px * var(--r)))}
+.ill1{--r:0;--h:0;transition:--r .6s ease-out}
+.card:hover .ill1,.card:focus-within .ill1{--r:7;--h:1;transition:--r 4.4s linear}
+.ill1 .ln{fill:var(--paint);transition:fill .5s}
+.ill1 .wo{fill:none;stroke:#1b1713;stroke-width:2}
+.ill1 .ln0{clip-path:inset(0 0 calc((1 - clamp(0,calc(var(--r) - 0),1)) * 100%) 0)}
+.ill1 .rl0{transform:translate(calc(33.43px),calc(14px + 148px * clamp(0,calc(var(--r) - 0),1)));opacity:calc(var(--h) * clamp(0,calc((var(--r) - 0) * 1000),1) * clamp(0,calc((1 - var(--r)) * 1000),1))}
+.ill1 .ln1{clip-path:inset(calc((1 - clamp(0,calc(var(--r) - 1),1)) * 100%) 0 0 0)}
+.ill1 .rl1{transform:translate(calc(72.29px),calc(162px - 148px * clamp(0,calc(var(--r) - 1),1)));opacity:calc(var(--h) * clamp(0,calc((var(--r) - 1) * 1000),1) * clamp(0,calc((2 - var(--r)) * 1000),1))}
+.ill1 .ln2{clip-path:inset(0 0 calc((1 - clamp(0,calc(var(--r) - 2),1)) * 100%) 0)}
+.ill1 .rl2{transform:translate(calc(111.14px),calc(14px + 148px * clamp(0,calc(var(--r) - 2),1)));opacity:calc(var(--h) * clamp(0,calc((var(--r) - 2) * 1000),1) * clamp(0,calc((3 - var(--r)) * 1000),1))}
+.ill1 .ln3{clip-path:inset(calc((1 - clamp(0,calc(var(--r) - 3),1)) * 100%) 0 0 0)}
+.ill1 .rl3{transform:translate(calc(150.00px),calc(162px - 148px * clamp(0,calc(var(--r) - 3),1)));opacity:calc(var(--h) * clamp(0,calc((var(--r) - 3) * 1000),1) * clamp(0,calc((4 - var(--r)) * 1000),1))}
+.ill1 .ln4{clip-path:inset(0 0 calc((1 - clamp(0,calc(var(--r) - 4),1)) * 100%) 0)}
+.ill1 .rl4{transform:translate(calc(188.86px),calc(14px + 148px * clamp(0,calc(var(--r) - 4),1)));opacity:calc(var(--h) * clamp(0,calc((var(--r) - 4) * 1000),1) * clamp(0,calc((5 - var(--r)) * 1000),1))}
+.ill1 .ln5{clip-path:inset(calc((1 - clamp(0,calc(var(--r) - 5),1)) * 100%) 0 0 0)}
+.ill1 .rl5{transform:translate(calc(227.71px),calc(162px - 148px * clamp(0,calc(var(--r) - 5),1)));opacity:calc(var(--h) * clamp(0,calc((var(--r) - 5) * 1000),1) * clamp(0,calc((6 - var(--r)) * 1000),1))}
+.ill1 .ln6{clip-path:inset(0 0 calc((1 - clamp(0,calc(var(--r) - 6),1)) * 100%) 0)}
+.ill1 .rl6{transform:translate(calc(266.57px),calc(14px + 148px * clamp(0,calc(var(--r) - 6),1)));opacity:calc(var(--h) * clamp(0,calc((var(--r) - 6) * 1000),1) * clamp(0,calc((7 - var(--r)) * 1000),1))}
 .ill1 .rb{fill:var(--paint);stroke:#1b1713;stroke-width:2;transition:fill .5s}
 .ill1 .sk{fill:#f7f5ef;stroke:#1b1713;stroke-width:1.5}
 /* Fassaden und Lack: Alles hängt an EINER animierten Zahl (--q bzw. --p), Figuren, Pinsel und Farbfläche laufen dadurch exakt im Gleichschritt */
@@ -266,21 +280,22 @@ background-image:repeating-linear-gradient(to bottom,#1b1713 0 1.5px,transparent
 .ill3{--p:0;--h:0;transition:--p .5s ease-out}
 .card:hover .ill3,.card:focus-within .ill3{--p:7;--h:1;transition:--p 3.2s linear}
 .ill3 svg{overflow:visible}
-.ill3 .st{fill:var(--paint);opacity:.85;mix-blend-mode:multiply;transform-box:fill-box}
+.ill3 .sg{opacity:.85;mix-blend-mode:multiply}
+.ill3 .st{fill:var(--paint);transform-box:fill-box}
 .ill3 .st0{transform-origin:left;transform:scaleX(clamp(0,calc(var(--p) - 0),1))}
-.ill3 .br0{transform:translate(calc(-30px + 360px * clamp(0,calc(var(--p) - 0),1)),-14px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 0) * 1000),1) * clamp(0,calc((1 - var(--p)) * 1000),1))}
+.ill3 .br0{transform:translate(calc(-5px + 310px * clamp(0,calc(var(--p) - 0),1)),-14px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 0) * 1000),1) * clamp(0,calc((1 - var(--p)) * 1000),1))}
 .ill3 .st1{transform-origin:right;transform:scaleX(clamp(0,calc(var(--p) - 1),1))}
-.ill3 .br1{transform:translate(calc(330px - 360px * clamp(0,calc(var(--p) - 1),1)),30px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 1) * 1000),1) * clamp(0,calc((2 - var(--p)) * 1000),1))}
+.ill3 .br1{transform:translate(calc(305px - 310px * clamp(0,calc(var(--p) - 1),1)),30px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 1) * 1000),1) * clamp(0,calc((2 - var(--p)) * 1000),1))}
 .ill3 .st2{transform-origin:left;transform:scaleX(clamp(0,calc(var(--p) - 2),1))}
-.ill3 .br2{transform:translate(calc(-30px + 360px * clamp(0,calc(var(--p) - 2),1)),74px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 2) * 1000),1) * clamp(0,calc((3 - var(--p)) * 1000),1))}
+.ill3 .br2{transform:translate(calc(-5px + 310px * clamp(0,calc(var(--p) - 2),1)),74px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 2) * 1000),1) * clamp(0,calc((3 - var(--p)) * 1000),1))}
 .ill3 .st3{transform-origin:right;transform:scaleX(clamp(0,calc(var(--p) - 3),1))}
-.ill3 .br3{transform:translate(calc(330px - 360px * clamp(0,calc(var(--p) - 3),1)),118px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 3) * 1000),1) * clamp(0,calc((4 - var(--p)) * 1000),1))}
+.ill3 .br3{transform:translate(calc(305px - 310px * clamp(0,calc(var(--p) - 3),1)),118px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 3) * 1000),1) * clamp(0,calc((4 - var(--p)) * 1000),1))}
 .ill3 .st4{transform-origin:left;transform:scaleX(clamp(0,calc(var(--p) - 4),1))}
-.ill3 .br4{transform:translate(calc(-30px + 360px * clamp(0,calc(var(--p) - 4),1)),162px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 4) * 1000),1) * clamp(0,calc((5 - var(--p)) * 1000),1))}
+.ill3 .br4{transform:translate(calc(-5px + 310px * clamp(0,calc(var(--p) - 4),1)),162px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 4) * 1000),1) * clamp(0,calc((5 - var(--p)) * 1000),1))}
 .ill3 .st5{transform-origin:right;transform:scaleX(clamp(0,calc(var(--p) - 5),1))}
-.ill3 .br5{transform:translate(calc(330px - 360px * clamp(0,calc(var(--p) - 5),1)),206px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 5) * 1000),1) * clamp(0,calc((6 - var(--p)) * 1000),1))}
+.ill3 .br5{transform:translate(calc(305px - 310px * clamp(0,calc(var(--p) - 5),1)),206px);opacity:calc(var(--h) * clamp(0,calc((var(--p) - 5) * 1000),1) * clamp(0,calc((6 - var(--p)) * 1000),1))}
 .ill3 .bh{fill:var(--paint);stroke:#1b1713;stroke-width:1;transition:fill .5s}
 .ill3 .sh{fill:#fff;transform:translateX(calc(-70px + 400px * clamp(0,calc(var(--p) - 6),1))) skewX(-18deg);opacity:calc(.7 * var(--h) * clamp(0,calc((var(--p) - 6) * 1000),1) * (1 - clamp(0,calc(var(--p) - 6),1)))}
-@media (prefers-reduced-motion:reduce){.ill1{--r:1}.ill2{--q:1.15}.ill3{--p:7}.ill3 .br,.ill3 .sh{display:none}.ill2 .bob{animation:none}}
+@media (prefers-reduced-motion:reduce){.ill1{--r:7}.ill2{--q:1.15}.ill3{--p:7}.ill3 .br,.ill3 .sh{display:none}.ill1 .rl{display:none}.ill2 .bob{animation:none}}
 article.card{justify-content:flex-start}
 article.card .ill{position:relative;left:auto;right:auto;top:auto;height:150px;margin:0 0 26px}
