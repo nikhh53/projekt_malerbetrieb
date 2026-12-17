@@ -1,4 +1,4 @@
-# Voss & Söhne – fiktiver Malerbetrieb (Testprojekt)
+# Hansen & Kruse – fiktiver Malerbetrieb (Testprojekt)
 
 Test-Website für einen erfundenen Hamburger Malerbetrieb. Alle Namen, Zahlen, Adressen und Kundenstimmen sind erfunden.
 
