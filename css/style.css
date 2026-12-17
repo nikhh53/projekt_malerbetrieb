@@ -255,8 +255,7 @@ background-image:repeating-linear-gradient(to bottom,#1b1713 0 1.5px,transparent
 .ill2 .tp{fill:var(--paint);transition:fill .5s}
 .ill2 .wi{fill:#1b1713}.ill2 .dr{fill:#1b1713}
 .ill2 .wl{fill:#fff6d2}
-.ill2 .wl.u{opacity:clamp(0,calc((var(--f1) - var(--k)) * 40),1)}
-.ill2 .wl.l{opacity:clamp(0,calc((var(--f2) - var(--k)) * 40),1)}
+.ill2 .wl{opacity:clamp(0,calc((var(--q) - .95 - var(--k) * .035) * 70),1)}
 .fig{--hx:9;--hy:calc(-22 + .3 * (var(--ry) + 22));--dx:calc(var(--rx) - var(--hx));--dy:calc(var(--ry) - var(--hy));--dd:hypot(var(--dx), var(--dy));--ux:calc(var(--dx) / var(--dd));--uy:calc(var(--dy) / var(--dd));--bx:calc(var(--hx) - 16 * var(--ux));--by:calc(var(--hy) - 16 * var(--uy));--ay:calc(var(--hy) + 24);--ad:min(hypot(var(--hx), var(--ay)), 25);--al:atan2(var(--ay), var(--hx));--aa:acos(calc(var(--ad) / 26));--h2x:calc(var(--hx) - 9 * var(--ux));--h2y:calc(var(--hy) - 9 * var(--uy));--ay2:calc(var(--h2y) + 24);--ad2:min(hypot(var(--h2x), var(--ay2)), 25);--al2:atan2(var(--ay2), var(--h2x));--aa2:acos(calc(var(--ad2) / 26))}
 .fig .au{stroke:#1b1713;stroke-width:2.2;stroke-linecap:round;fill:none}
 .fig .a2u,.fig .a2f{stroke:#6a5d52}
