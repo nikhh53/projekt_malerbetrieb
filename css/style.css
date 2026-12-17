@@ -237,118 +237,35 @@ background-image:repeating-linear-gradient(to bottom,#1b1713 0 1.5px,transparent
 /* 1 Innenräume: ein durchgehender, weicher Zickzack-Weg; die Farbe liegt als Spur aus Roller-Abdrücken hinter dem Roller, alles hängt an --r */
 @property --r{syntax:'<number>';inherits:true;initial-value:0}
 .ill1{--r:0;--h:0;transition:--r .7s ease-out}
-.card:hover .ill1,.card:focus-within .ill1{--r:1;--h:1;transition:--r 5.6s cubic-bezier(.3,0,.35,1)}
-.ill1 .pf{fill:var(--paint);opacity:calc(var(--h) * clamp(0,calc(var(--r) * 1000),1));transition:fill .5s}
-.ill1 .wf{fill:var(--paint);opacity:calc(var(--h) * clamp(0,calc((var(--r) - .965) * 28),1));transition:fill .5s}
+.card:hover .ill1,.card:focus-within .ill1{--r:1;--h:1;transition:--r 6s linear}
+.ill1 .pf{fill:var(--paint);transition:fill .5s;--S:min(var(--r),var(--k));transform:translate(calc(33px + 39.000px * (clamp(0,calc((var(--S) * 7 - 1 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 2 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 3 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 4 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 5 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 6 + .14) / .28),1))),calc(88px - 62px * clamp(-1,calc(1.5 * cos(calc(var(--S) * 7 * 180deg))),1)))}
 .ill1 .wo{fill:none;stroke:#1b1713;stroke-width:2}
-.ill1 .rl{--S:var(--r);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))));opacity:calc(var(--h) * clamp(0,calc(var(--r) * 1000),1))}
-.ill1 .pf0{--S:min(var(--r),0.0000);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf1{--S:min(var(--r),0.0120);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf2{--S:min(var(--r),0.0241);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf3{--S:min(var(--r),0.0361);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf4{--S:min(var(--r),0.0482);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf5{--S:min(var(--r),0.0602);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf6{--S:min(var(--r),0.0723);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf7{--S:min(var(--r),0.0843);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf8{--S:min(var(--r),0.0964);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf9{--S:min(var(--r),0.1084);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf10{--S:min(var(--r),0.1205);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf11{--S:min(var(--r),0.1325);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf12{--S:min(var(--r),0.1446);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf13{--S:min(var(--r),0.1566);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf14{--S:min(var(--r),0.1687);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf15{--S:min(var(--r),0.1807);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf16{--S:min(var(--r),0.1928);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf17{--S:min(var(--r),0.2048);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf18{--S:min(var(--r),0.2169);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf19{--S:min(var(--r),0.2289);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf20{--S:min(var(--r),0.2410);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf21{--S:min(var(--r),0.2530);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf22{--S:min(var(--r),0.2651);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf23{--S:min(var(--r),0.2771);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf24{--S:min(var(--r),0.2892);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf25{--S:min(var(--r),0.3012);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf26{--S:min(var(--r),0.3133);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf27{--S:min(var(--r),0.3253);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf28{--S:min(var(--r),0.3373);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf29{--S:min(var(--r),0.3494);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf30{--S:min(var(--r),0.3614);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf31{--S:min(var(--r),0.3735);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf32{--S:min(var(--r),0.3855);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf33{--S:min(var(--r),0.3976);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf34{--S:min(var(--r),0.4096);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf35{--S:min(var(--r),0.4217);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf36{--S:min(var(--r),0.4337);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf37{--S:min(var(--r),0.4458);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf38{--S:min(var(--r),0.4578);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf39{--S:min(var(--r),0.4699);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf40{--S:min(var(--r),0.4819);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf41{--S:min(var(--r),0.4940);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf42{--S:min(var(--r),0.5060);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf43{--S:min(var(--r),0.5181);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf44{--S:min(var(--r),0.5301);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf45{--S:min(var(--r),0.5422);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf46{--S:min(var(--r),0.5542);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf47{--S:min(var(--r),0.5663);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf48{--S:min(var(--r),0.5783);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf49{--S:min(var(--r),0.5904);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf50{--S:min(var(--r),0.6024);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf51{--S:min(var(--r),0.6145);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf52{--S:min(var(--r),0.6265);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf53{--S:min(var(--r),0.6386);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf54{--S:min(var(--r),0.6506);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf55{--S:min(var(--r),0.6627);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf56{--S:min(var(--r),0.6747);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf57{--S:min(var(--r),0.6867);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf58{--S:min(var(--r),0.6988);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf59{--S:min(var(--r),0.7108);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf60{--S:min(var(--r),0.7229);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf61{--S:min(var(--r),0.7349);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf62{--S:min(var(--r),0.7470);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf63{--S:min(var(--r),0.7590);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf64{--S:min(var(--r),0.7711);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf65{--S:min(var(--r),0.7831);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf66{--S:min(var(--r),0.7952);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf67{--S:min(var(--r),0.8072);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf68{--S:min(var(--r),0.8193);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf69{--S:min(var(--r),0.8313);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf70{--S:min(var(--r),0.8434);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf71{--S:min(var(--r),0.8554);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf72{--S:min(var(--r),0.8675);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf73{--S:min(var(--r),0.8795);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf74{--S:min(var(--r),0.8916);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf75{--S:min(var(--r),0.9036);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf76{--S:min(var(--r),0.9157);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf77{--S:min(var(--r),0.9277);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf78{--S:min(var(--r),0.9398);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf79{--S:min(var(--r),0.9518);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf80{--S:min(var(--r),0.9639);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf81{--S:min(var(--r),0.9759);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf82{--S:min(var(--r),0.9880);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
-.ill1 .pf83{--S:min(var(--r),1.0000);transform:translate(calc(33px + 234px * var(--S)),calc(88px - 62px * cos(calc(var(--S) * 5turn))))}
+.ill1 .rl{--S:var(--r);transform:translate(calc(33px + 39.000px * (clamp(0,calc((var(--S) * 7 - 1 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 2 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 3 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 4 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 5 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 6 + .14) / .28),1))),calc(88px - 62px * clamp(-1,calc(1.5 * cos(calc(var(--S) * 7 * 180deg))),1)));opacity:calc(var(--h) * clamp(0,calc(var(--r) * 1000),1))}
+.ill1 .pf{--S:min(var(--r),var(--k));transform:translate(calc(33px + 39.000px * (clamp(0,calc((var(--S) * 7 - 1 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 2 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 3 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 4 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 5 + .14) / .28),1) + clamp(0,calc((var(--S) * 7 - 6 + .14) / .28),1))),calc(88px - 62px * clamp(-1,calc(1.5 * cos(calc(var(--S) * 7 * 180deg))),1)))}
 .ill1 .rb{fill:var(--paint);stroke:#1b1713;stroke-width:2;transition:fill .5s;filter:brightness(1.18) saturate(1.1)}
 .ill1 .sk{fill:#f7f5ef;stroke:#1b1713;stroke-width:1.5}
 /* Fassaden und Lack: Alles hängt an EINER animierten Zahl (--q bzw. --p), Figuren, Pinsel und Farbfläche laufen dadurch exakt im Gleichschritt */
 @property --q{syntax:'<number>';inherits:true;initial-value:0}
 @property --p{syntax:'<number>';inherits:true;initial-value:0}
 @property --h{syntax:'<number>';inherits:true;initial-value:0}
-.ill2{--q:0;--h:0;--f1:clamp(0,var(--q),1);--f2:clamp(0,calc(var(--q) - .15),1);transition:--q .5s ease-out}
-.card:hover .ill2,.card:focus-within .ill2{--q:1.15;--h:1;transition:--q 2.6s linear}
-.ill2 .fu{clip-path:inset(0 calc((1 - var(--f1)) * 100%) 0 0)}
-.ill2 .fl{clip-path:inset(0 calc((1 - var(--f2)) * 100%) 0 0)}
-.ill2 .pa{transform:translateX(calc(-2px + 260px * var(--f1)));--hh:calc(18 + 40 * sin(calc(var(--q) * 4turn)))}
-.ill2 .pb{transform:translateX(calc(-2px + 260px * var(--f2)));--hh:calc(10 + 30 * sin(calc(var(--q) * 4turn + 90deg)))}
-.ill2 .pole{transform-box:view-box}
-.ill2 .ps{transform-origin:0 0;transform:matrix(1,calc(-1 * var(--hh) / 12),0,1,0,0)}
-.ill2 .rr{transform:translate(22px,calc(-22px - 1px * var(--hh)))}
+/* Fassaden: Farbspur und Rolle folgen demselben Weg (Wellenlinie in der Etage), Figur läuft mit, Stiel verbindet Hand und Rolle */
+.ill2{--q:0;--h:0;--f1:clamp(0,var(--q),1);--f2:clamp(0,calc(var(--q) - .15),1);transition:--q .6s ease-out}
+.card:hover .ill2,.card:focus-within .ill2{--q:1.15;--h:1;transition:--q 5.6s linear}
+.ill2 .pa{--S:var(--f1);--X:calc(20px + 23.636px * (clamp(0,calc((var(--S) * 12 - 1 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 2 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 3 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 4 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 5 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 6 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 7 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 8 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 9 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 10 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 11 + .14) / .28),1)));--ry:calc(56 - 44 * clamp(-1,calc(1.5 * cos(calc(var(--S) * 12 * 180deg))),1) - 100);transform:translateX(calc(var(--X) - 22px))}
+.ill2 .pb{--S:var(--f2);--X:calc(20px + 23.636px * (clamp(0,calc((var(--S) * 12 - 1 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 2 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 3 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 4 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 5 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 6 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 7 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 8 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 9 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 10 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 11 + .14) / .28),1)));--ry:calc(131 - 23 * clamp(-1,calc(1.5 * cos(calc(var(--S) * 12 * 180deg))),1) - 162);transform:translateX(calc(var(--X) - 22px))}
+.ill2 .ps{transform-origin:0 0;transform:matrix(1,calc((var(--ry) + 22) / 12),0,1,0,0)}
+.ill2 .rr{transform:translate(22px,calc(1px * var(--ry)))}
+.ill2 .tpa{--S:min(var(--f1),var(--k));transform:translate(calc(20px + 23.636px * (clamp(0,calc((var(--S) * 12 - 1 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 2 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 3 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 4 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 5 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 6 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 7 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 8 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 9 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 10 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 11 + .14) / .28),1))),calc(56px - 44px * clamp(-1,calc(1.5 * cos(calc(var(--S) * 12 * 180deg))),1)));opacity:clamp(0,calc(var(--f1) * 1000),1)}
+.ill2 .tpb{--S:min(var(--f2),var(--k));transform:translate(calc(20px + 23.636px * (clamp(0,calc((var(--S) * 12 - 1 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 2 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 3 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 4 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 5 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 6 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 7 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 8 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 9 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 10 + .14) / .28),1) + clamp(0,calc((var(--S) * 12 - 11 + .14) / .28),1))),calc(131px - 23px * clamp(-1,calc(1.5 * cos(calc(var(--S) * 12 * 180deg))),1)));opacity:clamp(0,calc(var(--f2) * 1000),1)}
+.ill2 .tp{fill:var(--paint);transition:fill .5s}
 .ill2 .wi{fill:#1b1713}.ill2 .dr{fill:#1b1713}
 .ill2 .wl{fill:#fff6d2}
 .ill2 .wl.u{opacity:clamp(0,calc((var(--f1) - var(--k)) * 40),1)}
 .ill2 .wl.l{opacity:clamp(0,calc((var(--f2) - var(--k)) * 40),1)}
-.ill2 .ro{fill:var(--paint);stroke:#1b1713;stroke-width:1.2;transition:fill .5s}
+.ill2 .ro{fill:var(--paint);stroke:#1b1713;stroke-width:1.2;transition:fill .5s;filter:brightness(1.15)}
 .ill2 .bob{animation:bob .28s ease-in-out infinite alternate;animation-play-state:paused}
 .card:hover .ill2 .bob,.card:focus-within .ill2 .bob{animation-play-state:running}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1.2px)}}
 .ill3{--p:0;--h:0;transition:--p .5s ease-out}
 .card:hover .ill3,.card:focus-within .ill3{--p:7;--h:1;transition:--p 3.2s linear}
 .ill3 svg{overflow:visible}
